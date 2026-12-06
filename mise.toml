@@ -190,12 +190,17 @@ bw-unlock() {
   echo "bitwarden: unlocked for this shell"
 }
 
-# kick off goose non-interactively, so i can pipe things to it a la echo "blah" | claude
-g() {
-  if [ -t 0 ]; then
-    goose run --no-session -t "$*"
+
+# kick off goose with an initial prompt (piped or args), then drop into the interactive REPL
+gni() {
+  if [ ! -t 0 ]; then
+    local piped_input
+    piped_input=$(cat)
+    goose run -t "$piped_input" </dev/tty && goose session -r </dev/tty
+  elif [ $# -gt 0 ]; then
+    goose run -t "$*" && goose session -r
   else
-    goose run --no-session -i -
+    goose session
   fi
 }
 
