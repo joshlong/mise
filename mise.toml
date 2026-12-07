@@ -140,6 +140,15 @@ uao = "java {{env.HOME}}/josh-env/bin/uao.java"
 [bootstrap.mise_shell_activate.zsh]
 enabled = true
 
+[bootstrap.hooks.pre-packages]
+# Homebrew 7 refuses to load formulas from an untrusted tap. brew trust must run
+# after the tap exists, and taps are applied as part of the packages step, so it
+# can't live in an earlier hook. Guarded so Linux boxes (no brew) and re-runs
+# stay no-ops.
+run = '''
+command -v brew >/dev/null 2>&1 && brew trust --formula a2aproject/tap/a2a >/dev/null 2>&1 || true
+'''
+
 [bootstrap.hooks.final]
 run = '''
 ZSHRC="$HOME/.zshrc"
@@ -237,6 +246,7 @@ adopt = true
 
 [bootstrap.brew.taps]
 "arconia-io/tap" = "https://github.com/arconia-io/homebrew-tap.git"
+"a2aproject/tap" = "https://github.com/a2aproject/a2a-cli.git"
 
 # ------------------------------------------------------- system packages ----
 
@@ -249,6 +259,7 @@ adopt = true
 "brew:bash" = { os = ["macos"] }
 "brew:bitwarden-cli" = { os = ["macos"] }
 "brew:block-goose-cli" = { os = ["macos"] }
+"brew:a2aproject/tap/a2a" = { os = ["macos"] }
 "brew-cask:artcraft-launcher" = "latest"
 "brew:cloudfoundry-cli" = { os = ["macos"] }
 "brew:curl" = { os = ["macos"] }
