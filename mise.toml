@@ -329,6 +329,7 @@ adopt = true
 "brew-cask:ollama-app" = { version = "latest", os = ["macos"] }
 "brew-cask:omnigraffle" = { version = "latest", os = ["macos"] }
 "brew-cask:opencode-desktop" = { version = "latest", os = ["macos"] }
+"brew-cask:obs" =  { version = "latest", os = ["macos"] }
 "brew-cask:proton-drive" = { version = "latest", os = ["macos"] }
 "brew-cask:proton-mail" = { version = "latest", os = ["macos"] }
 "brew-cask:proton-mail-bridge" = { version = "latest", os = ["macos"] }
