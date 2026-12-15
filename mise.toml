@@ -332,7 +332,7 @@ adopt = true
 "brew-cask:obs" =  { version = "latest", os = ["macos"] }
 "brew-cask:proton-drive" = { version = "latest", os = ["macos"] }
 "brew-cask:proton-mail" = { version = "latest", os = ["macos"] }
-"brew-cask:rode-central" = { version = "latest", os = ["macos"] }
+# "brew-cask:rode-central" = { version = "latest", os = ["macos"] }
 "brew-cask:proton-mail-bridge" = { version = "latest", os = ["macos"] }
 "brew-cask:protonvpn" = { version = "latest", os = ["macos"] }
 "brew-cask:raycast" = { version = "latest", os = ["macos"] }
